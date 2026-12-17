@@ -51,6 +51,8 @@ An open-source, local-first CRM and operations platform built around **zero cent
 | **[custard-cream](https://github.com/b1scu1td3stroy3r/custard-cream)** | Cryptographic Ciphers & Hash Cracking Suite | Python / Web Crypto |
 | **[shortbread](https://github.com/b1scu1td3stroy3r/shortbread)** | Network Packet & HTTP Header Inspection | Python / Raw Sockets |
 | **[Hobnobber](https://github.com/b1scu1td3stroy3r/hobnobber)** | Passive Git metadata & Google Dork correlation engine | Python |
+| **[crumbtrail](https://github.com/b1scu1td3stroy3r/crumbtrail)** | Recon-to-Signal Triage Pipeline — Headers, TLS, CORS & Deserialisation | Python / asyncio |
+| **[crumble](https://github.com/b1scu1td3stroy3r/crumble)** | Deserialisation Blob Triage — Format ID, Structure Decode & Verdict | Python |
 
 ---
 
