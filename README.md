@@ -9,71 +9,89 @@
                                                             |___/            
 ```
 
+**I'm a final-year Computing & IT student at The Open University (MBCS) who builds application security tools, mostly around insecure deserialisation and web recon.** Yes, they're all named after biscuits.
 
 <p align="center">
-  <a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/writeups.html"><img src="https://img.shields.io/badge/%F0%9F%93%9D%20WRITE--UPS-RESEARCH_ARCHIVE-00aa44?style=for-the-badge&logoColor=white" alt="Security Write-ups"></a>&nbsp;&nbsp;<a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/arcade.html"><img src="https://img.shields.io/badge/%F0%9F%8E%AE%20ARCADE%20HUB-ALL_GAMES-333333?style=for-the-badge&logoColor=white" alt="Arcade Hub"></a>&nbsp;&nbsp;<a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/b1scu1td3stroy3r.html"><img src="https://img.shields.io/badge/%F0%9F%94%A5%20PLAY-B1SCU1TD3STROY3R-00ff66?style=for-the-badge&logoColor=black" alt="Play b1scu1td3stroy3r"></a>
+  <a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/writeups.html"><img src="https://img.shields.io/badge/%F0%9F%93%9D%20WRITE--UPS-HACK_THE_BOX-00aa44?style=for-the-badge" alt="Hack The Box write-ups"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/"><img src="https://img.shields.io/badge/LINKEDIN-TERRY_WHITE-0077B5?style=for-the-badge" alt="LinkedIn"></a>&nbsp;&nbsp;<a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/arcade.html"><img src="https://img.shields.io/badge/%F0%9F%8E%AE%20ARCADE-PLAY-333333?style=for-the-badge" alt="Biscuit arcade"></a>
 </p>
 
+---
+
+## 🔍 Start here: crumbtrail + crumble
+
+Two Python tools that work as a pair. One finds the host worth your evening; the other tells you whether the blob you found there is dangerous.
+
+### [crumbtrail](https://github.com/b1scu1td3stroy3r/crumbtrail): recon-to-signal triage for bug bounty
+
+Takes a program's scope, enumerates hosts passively, then checks headers, TLS, CORS and signs of deserialisation. The output is a ranked shortlist with reasons, not a dump of every host. Watch mode reports only what changed since the last run.
+
+### [crumble](https://github.com/b1scu1td3stroy3r/crumble): deserialisation blob triage
+
+Identifies and decodes serialised data from Python, PHP, Java, .NET, Ruby and Node, then gives a severity verdict. It **never deserialises or executes the blob**, so it's safe to point at a hostile one. Standard library only.
+
+```text
+$ python -m crumble 'gASV...'
+crumble — deserialisation blob triage
+============================================================
+encoding : base64  (40 bytes)
+format   : pickle  (90% — pickle protocol 4 opcode (0x80))
+structure: 15 opcodes; invokes REDUCE; 1 global(s) referenced
+classes  : posix.system
+danger   :
+    ![ call opcode + dangerous global = arbitrary code on load
+    ![ references posix.system
+
+VERDICT [CRITICAL] Python pickle that invokes a dangerous global — arbitrary code on unpickle.
+next     : If the server unpickles this input, it's RCE. Confirm the sink deserialises untrusted data.
+```
 
 ---
 
-### 🛡️ Operator Dossier
-Final-year **BSc (Honours) Computing & IT** student at **The Open University**, focusing on offensive application security, defensive header inspection, and practical CTF exploitation tooling.
+## 🍪 Flagship app: [Biscuit CRM](https://github.com/b1scu1td3stroy3r/Biscuit-CRM)
 
-- 🎓 **Academic & Professional Standing:** Final-year BSc (Honours) Computing & IT student (The Open University), MBCS (Member of the British Computer Society)
-- 🎯 **Security Focus:** Insecure Object Deserialisation, Web Transport Security, Cryptographic Analysis & Reverse Engineering
-- 📜 **Verified Credentials:** [Credly Profile](https://www.credly.com/users/terry_white)
-- 🚩 **Offensive Labs:** [Hack The Box Profile](https://app.hackthebox.com/public/users/2571595)
-- ⏱️ **Competitive CTF:** [CTFtime Profile](https://ctftime.org/user/237405)
-- 💻 **Core Foundations:** Java (OOP & Deserialisation), Python, Bash & HTML5 — [Codecademy Verified Achievements](https://www.codecademy.com/users/b1scu1td3stroy3r/achievements)
-- 📝 **Technical Publications:** [Security Research & CTF Archive](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/writeups.html)
----
+**[Live app](https://biscuit-crm-six.vercel.app)** · TypeScript, Next.js, React, Tailwind CSS, IndexedDB
 
-## 🌟 Flagship Project
+An open-source, local-first CRM with **no central database**. Company data stays in the browser and the client's own Google Workspace or Microsoft 365, so there's no vendor-held copy to breach.
 
-### 🍪 [Biscuit CRM](https://github.com/b1scu1td3stroy3r/Biscuit-CRM) — Zero-Storage Business Operating System
-> **Live App:** [biscuit-crm-six.vercel.app](https://biscuit-crm-six.vercel.app) · **Stack:** TypeScript, Next.js, React, Tailwind CSS, IndexedDB, Web Workers
-
-An open-source, local-first CRM and operations platform built around **zero central database storage**—eliminating third-party data-processor breach risk by keeping 100% of company data inside client-owned **Google Workspace** or **Microsoft 365** environments.
-
-- **Security & Data Sovereignty:** Zero-storage architecture with client-side IndexedDB outbox queuing, cryptographic role gates, hardened HTTP security headers, and strict RBAC.
-- **Full-Cycle Operations:** Cross-department pipeline state machine (`Lead → Sales → Procurement → Logistics → Support`), interactive drag-and-drop Gantt scheduling with Calendar sync, and an anti-cheat Training Hub.
-- **Enterprise Integrations:** Native OAuth/SSO with Microsoft Entra ID & Google Workspace, live UK Companies House lookups, and automated draft invoicing for Xero & QuickBooks.
+- **Offline-first:** changes are stored in the browser's IndexedDB and queued in an outbox for syncing.
+- **Operations:** a `Lead → Sales → Procurement → Logistics → Support` pipeline and Gantt scheduling, with role-based permissions.
+- **Integrations:** Google and Microsoft Entra ID sign-in, Companies House lookups, and CSV imports mapped for QuickBooks and Xero exports.
 
 ---
 
-### 🛡️ Security Tools & Proofs of Concept
+## 🧰 The rest of the biscuit tin
 
-| Repository | Focus Area | Technology |
+| Tool | What it does | Built with |
 | :--- | :--- | :--- |
-| **[jammy-dodger](https://github.com/b1scu1td3stroy3r/jammy-dodger)** | Java Deserialisation Lab & Gadget Inspection | Java / Bytecode |
-| **[pink-wafer](https://github.com/b1scu1td3stroy3r/pink-wafer)** | Multi-media Steganography Extraction & Injection | HTML5 / Typed Arrays |
-| **[custard-cream](https://github.com/b1scu1td3stroy3r/custard-cream)** | Cryptographic Ciphers & Hash Cracking Suite | Python / Web Crypto |
-| **[shortbread](https://github.com/b1scu1td3stroy3r/shortbread)** | Network Packet & HTTP Header Inspection | Python / Raw Sockets |
-| **[Hobnobber](https://github.com/b1scu1td3stroy3r/hobnobber)** | Passive Git metadata & Google Dork correlation engine | Python |
-| **[crumbtrail](https://github.com/b1scu1td3stroy3r/crumbtrail)** | Recon-to-Signal Triage Pipeline — Headers, TLS, CORS & Deserialisation | Python / asyncio |
-| **[crumble](https://github.com/b1scu1td3stroy3r/crumble)** | Deserialisation Blob Triage — Format ID, Structure Decode & Verdict | Python |
+| **[bourbon](https://github.com/b1scu1td3stroy3r/bourbon)** | Inspects TLS certificate chains and SANs, and flags lookalike domains | Node.js, no dependencies |
+| **[jaffacake](https://github.com/b1scu1td3stroy3r/jaffacake)** | Local-only CTF tracker that exports HTML write-ups | Node.js / SQLite |
+| **[hobnobber](https://github.com/b1scu1td3stroy3r/hobnobber)** | Correlates public Git metadata and generates search pivots for OSINT | Python |
+| **[pink-wafer](https://github.com/b1scu1td3stroy3r/pink-wafer)** | Finds and hides data in images and audio, in the browser | HTML5 / Typed Arrays |
+
+**Early tools:** [shortbread](https://github.com/b1scu1td3stroy3r/shortbread) (HTTP security header checker), [custard-cream](https://github.com/b1scu1td3stroy3r/custard-cream) (string decoder and hash identifier) and [jammy-dodger](https://github.com/b1scu1td3stroy3r/jammy-dodger) (Java deserialisation demo and stream checker).
 
 ---
 
-## 🛠️ Technical Competencies & Applied Skills
+## 🎯 Skills, with receipts
 
-### 🛡️ Offensive Security & Applied Research
-* **Reconnaissance & Enumeration:** Nmap (TCP/UDP, scripting engine), Dirb/ffuf directory fuzzing, unauthenticated REST API auditing.
-* **Vulnerability Analysis:** Insecure Direct Object References (IDOR), API parameter tampering, credential reuse vectors.
-* **Network & Packet Forensics:** Wire-level protocol inspection (PCAP), unencrypted stream reconstruction (FTP, cleartext HTTP).
-* **System Exploitation & Sandboxes:** Windows Kiosk UI breakout techniques, local process hijacking, interactive shell spawning via system dialogues.
-* **Privilege Escalation:** Linux Extended Capabilities auditing (`cap_setuid` abuse), hardcoded service configuration scraping, database privilege verification (`File_priv`).
-
-### 💻 Software Development & Interactive Systems
-* **Core Languages:** JavaScript (ES6+), HTML5/CSS3, Python, Java.
-* **Web Systems & Canvas:** HTML5 Canvas 2D engine development, physical vectors, dynamic impulse calculations, frame sub-stepping.
-* **Browser APIs:** Web Audio API synthesis (oscillators, envelopes), pointer/touch event handling across mobile and desktop.
-* **Environment & Tooling:** Linux CLI, Git/GitHub, Docker, WinRM, xfreerdp.
+| Skill | Where to see it |
+| :--- | :--- |
+| Deserialisation analysis | [crumble](https://github.com/b1scu1td3stroy3r/crumble), [jammy-dodger](https://github.com/b1scu1td3stroy3r/jammy-dodger) |
+| Recon and attack surface triage | [crumbtrail](https://github.com/b1scu1td3stroy3r/crumbtrail), [hobnobber](https://github.com/b1scu1td3stroy3r/hobnobber) |
+| IDOR, PCAP analysis, Linux capabilities | [HTB: Cap](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/cap.html) |
+| API enumeration, Windows kiosk breakout | [HTB: Touch](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/touch.html) |
+| TypeScript and web app development | [Biscuit CRM](https://github.com/b1scu1td3stroy3r/Biscuit-CRM) |
+| Canvas games in plain JavaScript | [The arcade](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/arcade.html) |
 
 ---
 
-### 📬 Connect & Verify
+## 🎮 Tea break
+
+I also build browser games, all biscuit-based. [Visit the arcade](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/arcade.html), or [defend the firewall in b1scu1td3stroy3r](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/b1scu1td3stroy3r.html).
+
+---
+
+## 📬 Connect & Verify
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/terry-white-mbcs-78781b394/)
 [![Credly](https://img.shields.io/badge/Credly-Verified_Badges-FF6B00?style=flat&logo=credly&logoColor=white)](https://www.credly.com/users/terry_white)
 [![Hack The Box](https://img.shields.io/badge/b1scu1td3stroy3r-9FEF00?style=flat&logo=hackthebox&logoColor=black)](https://app.hackthebox.com/public/users/2571595)

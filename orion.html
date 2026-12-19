@@ -170,6 +170,17 @@
     li {
       margin-bottom: 8px;
     }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    p code, li code, td code, .skill-card code {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 600px) {
+      body { padding: 24px 14px; }
+      h1 { font-size: 1.7rem; }
+      th, td { padding: 8px; font-size: 0.85rem; }
+    }
     .footer-nav {
       margin-top: 40px;
       padding-top: 20px;
@@ -218,19 +229,20 @@
       </div>
       <div class="skill-card">
         <strong>CMS Version Auditing</strong>
-        <span>Fingerprinting CraftCMS application builds and analyzing running user contexts (`www-data`).</span>
+        <span>Fingerprinting CraftCMS application builds and analyzing running user contexts (<code>www-data</code>).</span>
       </div>
       <div class="skill-card">
         <strong>Configuration Leakage</strong>
-        <span>Harvesting database connection secrets from hidden environment files (`.env`).</span>
+        <span>Harvesting database connection secrets from hidden environment files (<code>.env</code>).</span>
       </div>
       <div class="skill-card">
         <strong>Local Socket &amp; Service Inspection</strong>
-        <span>Utilizing socket diagnostic tools (`ss`) to identify non-public listening services like Telnet and MySQL.</span>
+        <span>Utilizing socket diagnostic tools (<code>ss</code>) to identify non-public listening services like Telnet and MySQL.</span>
       </div>
     </div>
 
     <h2>Guided Task Answers</h2>
+    <div class="table-wrap">
     <table>
       <thead>
         <tr>
@@ -243,27 +255,27 @@
         <tr>
           <td>Task 1</td>
           <td>How many open TCP ports are listening on Orion?</td>
-          <td><code>2</code>[cite: 5]</td>
+          <td><code>2</code></td>
         </tr>
         <tr>
           <td>Task 2</td>
           <td>What is the version of CraftCMS running on the target?</td>
-          <td><code>5.6.16</code>[cite: 5]</td>
+          <td><code>5.6.16</code></td>
         </tr>
         <tr>
           <td>Task 3</td>
           <td>Which user is running CraftCMS?</td>
-          <td><code>www-data</code>[cite: 6]</td>
+          <td><code>www-data</code></td>
         </tr>
         <tr>
           <td>Task 4</td>
           <td>Which file contains the password for the MySQL database?</td>
-          <td><code>.env</code>[cite: 6]</td>
+          <td><code>.env</code></td>
         </tr>
         <tr>
           <td>Task 5</td>
           <td>What is the password that can be obtained from the MySQL database?</td>
-          <td><code>darkangel</code>[cite: 6]</td>
+          <td><code>darkangel</code></td>
         </tr>
         <tr>
           <td>Task 6</td>
@@ -273,12 +285,12 @@
         <tr>
           <td>Task 7</td>
           <td>Which service, unrelated to CraftCMS, is open only locally on Orion?</td>
-          <td><code>telnet</code>[cite: 6]</td>
+          <td><code>telnet</code></td>
         </tr>
         <tr>
           <td>Task 8</td>
           <td>What is the version of the service found?</td>
-          <td><code>2.7</code>[cite: 6]</td>
+          <td><code>2.7</code></td>
         </tr>
         <tr>
           <td>Task 9</td>
@@ -287,6 +299,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>1. Reconnaissance &amp; Port Scanning</h2>
     <p>An initial Nmap service and version scan was executed against the target host:</p>
@@ -303,11 +316,14 @@ PORT   STATE SERVICE VERSION
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel</code></pre>
 
     <h2>2. Web Application &amp; CMS Enumeration</h2>
-    <p>Accessing the web portal via <code>orion.htb</code> revealed an Orion Telecom service platform running on CraftCMS version <code>5.6.16</code>, executed by the user <code>www-data</code>[cite: 6, 7].</p>
+    <p>Accessing the web portal via <code>orion.htb</code> revealed an Orion Telecom service platform running on CraftCMS version <code>5.6.16</code>, executed by the user <code>www-data</code>.</p>
+
+    <!-- TODO (Terry): add the foothold here. How did you get from the CraftCMS 5.6.16 login page to
+         code execution as www-data? Include the CVE, why the bug works, your commands and their output. -->
 
     <h2>3. Configuration Analysis &amp; Credential Recovery</h2>
-    <p>Inspecting application configuration files unmasked the <code>.env</code> file containing database credentials[cite: 6]. Querying the MySQL instance revealed internal user passwords such as <code>darkangel</code>[cite: 6].</p>
-    <p>Local socket analysis performed via `ss` exposed internal-only listening services bound locally:</p>
+    <p>Inspecting application configuration files unmasked the <code>.env</code> file containing database credentials. Querying the MySQL instance revealed internal user passwords such as <code>darkangel</code>.</p>
+    <p>Local socket analysis performed via <code>ss</code> exposed internal-only listening services bound locally:</p>
     <pre><code>adam@orion:~$ ss -tlnup</code></pre>
     <pre><code>Netid  State   Recv-Q  Send-Q  Local Address:Port    Peer Address:Port Process  
 udp    UNCONN  0       0       127.0.0.53%lo:53         0.0.0.0:*             
@@ -317,7 +333,7 @@ tcp    LISTEN  0       80          127.0.0.1:3306       0.0.0.0:*
 tcp    LISTEN  0       128          0.0.0.0:22          0.0.0.0:*             
 tcp    LISTEN  0       511           0.0.0.0:80         0.0.0.0:*             
 tcp    LISTEN  0       128              [::]:22             [::]:*         </code></pre>
-    <p>This confirmed a local Telnet service (version <code>2.7</code>) running on port 23[cite: 6].</p>
+    <p>This confirmed a local Telnet service (version <code>2.7</code>) running on port 23.</p>
 
     <h2>4. Initial Access &amp; User Flag</h2>
     <p>Using harvested credentials, SSH access was established as the user <code>adam</code>:</p>
@@ -327,6 +343,8 @@ tcp    LISTEN  0       128              [::]:22             [::]:*         </cod
 [REDACTED_USER_FLAG]</code></pre>
 
     <h2>5. Privilege Escalation &amp; Root Flag</h2>
+    <!-- TODO (Terry): add the root step here. How did you get from adam to root? Include what was
+         vulnerable, the command you ran, its output, and how a defender would fix it. -->
     <p>System enumeration enabled administrative escalation to the root account. Accessing the root directory yielded the final flag:</p>
     <pre><code>root@orion:~# cat /root/root.txt
 [REDACTED_ROOT_FLAG]</code></pre>
