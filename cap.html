@@ -170,6 +170,17 @@
     li {
       margin-bottom: 8px;
     }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    p code, li code, td code, .skill-card code, .meta-item span {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 600px) {
+      body { padding: 24px 14px; }
+      h1 { font-size: 1.7rem; }
+      th, td { padding: 8px; font-size: 0.85rem; }
+    }
     .footer-nav {
       margin-top: 40px;
       padding-top: 20px;
@@ -231,6 +242,7 @@
     </div>
 
     <h2>Guided Task Answers</h2>
+    <div class="table-wrap">
     <table>
       <thead>
         <tr>
@@ -287,6 +299,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>1. Reconnaissance &amp; Port Scanning</h2>
     <p>An initial Nmap scan of the target host identified three active listening services:</p>

@@ -48,6 +48,34 @@
       image-rendering: pixelated;
     }
 
+    .touch-pad {
+      display: none;
+      width: 100%;
+      max-width: 840px;
+      margin-top: 16px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .touch-pad.on { display: flex; }
+    .touch-pad div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; max-width: 200px; }
+    .touch-pad button {
+      min-height: 54px;
+      padding: 0;
+      font: bold 12px 'Courier New', Courier, monospace;
+      color: #ffcc00;
+      background: #1d0a24;
+      border: 2px solid #ff3366;
+      border-radius: 8px;
+      touch-action: none;
+      -webkit-touch-callout: none;
+    }
+    .touch-pad small { display: block; color: #d9a6c4; }
+    .touch-pad button.held { background: #ff3366; color: #080308; }
+    .touch-pad .start { grid-column: 1 / -1; min-height: 44px; }
     .exit-bar {
       margin-top: 14px;
       font-size: 11px;
@@ -65,8 +93,23 @@
     <canvas id="gameCanvas" width="800" height="460"></canvas>
   </div>
 
+  <div class="touch-pad" id="touchPad">
+    <div>
+      <span></span><button type="button" data-key="w" aria-label="Jump">&#9650;</button><span></span>
+      <button type="button" data-key="a" aria-label="Left">&#9664;</button>
+      <button type="button" data-key="s" aria-label="Block">BLOCK</button>
+      <button type="button" data-key="d" aria-label="Right">&#9654;</button>
+    </div>
+    <div>
+      <button type="button" data-key="j">PUNCH<small>J</small></button>
+      <button type="button" data-key="k">KICK<small>K</small></button>
+      <button type="button" data-key="l">SPEC<small>L</small></button>
+      <button type="button" class="start" data-key="Enter">START</button>
+    </div>
+  </div>
+
   <div class="exit-bar">
-    <a href="index.html">&larr; Return to Arcade Hub</a>
+    <a href="arcade.html">&larr; Return to Arcade Hub</a>
   </div>
 
   <script>
@@ -860,6 +903,27 @@
     }
 
     gameLoop();
+
+    // On-screen pad for touch devices: each button plays its keyboard key.
+    const touchPad = document.getElementById("touchPad");
+    if (window.matchMedia("(pointer: coarse)").matches) touchPad.classList.add("on");
+    window.addEventListener("touchstart", () => touchPad.classList.add("on"), { once: true, passive: true });
+    touchPad.querySelectorAll("button").forEach((button) => {
+      const send = (type) => window.dispatchEvent(new KeyboardEvent(type, { key: button.dataset.key }));
+      const release = () => {
+        if (!button.classList.contains("held")) return;
+        button.classList.remove("held");
+        send("keyup");
+      };
+      button.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);
+        button.classList.add("held");
+        send("keydown");
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) => button.addEventListener(name, release));
+      button.addEventListener("contextmenu", (e) => e.preventDefault());
+    });
   </script>
 </body>
 </html>

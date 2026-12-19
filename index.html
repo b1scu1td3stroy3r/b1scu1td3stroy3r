@@ -1,12 +1,45 @@
-HTML
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=arcade.html">
-  <title>Redirecting to Arcade...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terry White (b1scu1td3stroy3r): application security tools</title>
+  <meta name="description" content="Open-source application security tools, guides and write-ups by Terry White, all named after biscuits. Plus an arcade.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍪%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --bg: #070b08; --line: #24372a; --text: #dbe8dd; --dim: #93a898; --green: #3dfc86; --biscuit: #e8ac5c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 56rem; margin: 0 auto; padding: 1.2rem 1.1rem 3rem; }
+    .banner { display: block; width: 100%; height: auto; }
+    h1 { margin: 2rem 0 .5rem; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+    .lead { max-width: 40rem; margin: 0 0 2rem; }
+    ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    li a { display: block; padding: 1.1rem 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+    li strong { display: block; font-size: 1.2rem; color: var(--biscuit); }
+    li span { color: var(--dim); }
+    li a:hover strong, li a:focus-visible strong { color: var(--green); text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    footer { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 2rem; }
+    footer a { padding: .4rem 0; color: var(--green); }
+  </style>
 </head>
-<body style="background:#050807; color:#00ff66; font-family:monospace; padding:20px;">
-  <p>Forwarding to <a href="arcade.html" style="color:#00ffcc;">Arcade Hub</a>...</p>
+<body>
+  <main>
+    <img class="banner" src="banner.svg" width="1000" height="372" alt="Animated terminal banner: a pixel biscuit rolls across, leaves the name BiscuitDestroyer in ASCII art, then gets eaten">
+    <h1>Hi, I'm Terry. I build application security tools.</h1>
+    <p class="lead">I'm a final-year Computing &amp; IT student at The Open University, and I mostly work on insecure deserialisation and web recon. Yes, the tools are all named after biscuits.</p>
+    <ul>
+      <li><a href="https://b1scu1td3stroy3r.github.io/crumble/"><strong>Try crumble</strong><span>Paste a serialised blob and find out what it is and how worried to be. Runs in your browser.</span></a></li>
+      <li><a href="serialised-blobs.html"><strong>How to tell if a serialised blob is dangerous</strong><span>A short guide to recognising them and judging the risk without running anything.</span></a></li>
+      <li><a href="writeups.html"><strong>Write-ups</strong><span>Hack The Box machines, step by step.</span></a></li>
+      <li><a href="arcade.html"><strong>Arcade</strong><span>Six biscuit-based browser games. Perfectly good use of a tea break.</span></a></li>
+    </ul>
+    <footer>
+      <a href="https://github.com/b1scu1td3stroy3r">GitHub</a>
+      <a href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/">LinkedIn</a>
+      <a href="https://app.hackthebox.com/public/users/2571595">Hack The Box</a>
+    </footer>
+  </main>
 </body>
 </html>
