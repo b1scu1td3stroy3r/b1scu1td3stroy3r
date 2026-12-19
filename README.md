@@ -12,13 +12,9 @@
 
 ---
 
-## 🔍 Start here: crumbtrail + crumble
+## 🔍 Start here: crumble + crumbtrail
 
-Two Python tools that work as a pair. One finds the host worth your evening; the other tells you whether the blob you found there is dangerous.
-
-### [crumbtrail](https://github.com/b1scu1td3stroy3r/crumbtrail): recon-to-signal triage for bug bounty
-
-Takes a program's scope, enumerates hosts passively, then checks headers, TLS, CORS and signs of deserialisation. The output is a ranked shortlist with reasons, not a dump of every host. Watch mode reports only what changed since the last run.
+Two Python tools that work as a pair. crumble tells you whether a blob is dangerous; crumbtrail finds the hosts worth checking.
 
 ### [crumble](https://github.com/b1scu1td3stroy3r/crumble): deserialisation blob triage
 
@@ -27,6 +23,12 @@ Identifies and decodes serialised data from Python, PHP, Java, .NET, Ruby and No
 **[Try it in your browser](https://b1scu1td3stroy3r.github.io/crumble/)**
 
 [![crumble identifies a Python pickle that would run a shell command and rates it critical](https://raw.githubusercontent.com/b1scu1td3stroy3r/crumble/master/docs/crumble.gif)](https://b1scu1td3stroy3r.github.io/crumble/)
+
+### [crumbtrail](https://github.com/b1scu1td3stroy3r/crumbtrail): recon-to-signal triage for bug bounty
+
+Takes a program's scope, enumerates hosts passively, then checks headers, TLS, CORS and signs of deserialisation. The output is a ranked shortlist with reasons, not a dump of every host. Watch mode reports only what changed since the last run.
+
+⚠️ It has a [known issue](https://github.com/b1scu1td3stroy3r/crumbtrail#readme) with redirects leaving your scope, so for now only run it on systems you own.
 
 ---
 
