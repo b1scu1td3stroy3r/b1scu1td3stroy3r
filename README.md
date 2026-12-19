@@ -47,7 +47,7 @@ An open-source, local-first CRM with **no central database**. Company data stays
 | Tool | What it does | Built with |
 | :--- | :--- | :--- |
 | **[bourbon](https://github.com/b1scu1td3stroy3r/bourbon)** | Inspects TLS certificate chains and SANs, and flags lookalike domains | Node.js, no dependencies |
-| **[jaffacake](https://github.com/b1scu1td3stroy3r/jaffacake)** | Local-only CTF tracker that exports HTML write-ups | Node.js / SQLite |
+| **[jaffacake](https://github.com/b1scu1td3stroy3r/jaffacake)** | Early prototype of a local-only CTF tracker | Node.js / SQLite |
 | **[hobnobber](https://github.com/b1scu1td3stroy3r/hobnobber)** | Correlates public Git metadata and generates search pivots for OSINT | Python |
 | **[pink-wafer](https://github.com/b1scu1td3stroy3r/pink-wafer)** | Finds and hides data in images and audio, in the browser | HTML5 / Typed Arrays |
 
