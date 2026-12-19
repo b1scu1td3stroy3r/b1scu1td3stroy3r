@@ -1,18 +1,13 @@
-# Hi, I'm Terry 👋 (`b1scu1td3stroy3r`)
+<p align="center"><img src="banner.svg" width="100%" alt="Animated terminal banner: a pixel biscuit rolls across, leaves the name BiscuitDestroyer in ASCII art, then gets eaten"></p>
 
-```text
- ____  _                _ _   ____            _                                
-| __ )(_)___  ___ _   _(_) |_|  _ \  ___  ___| |_ _ __ ___  _   _  ___ _ __ 
-|  _ \| / __|/ __| | | | | __| | | |/ _ \/ __| __| '__/ _ \| | | |/ _ \ '__|
-| |_) | \__ \ (__| |_| | | |_| |_| |  __/\__ \ |_| | | (_) | |_| |  __/ |   
-|____/|_|___/\___|\__,_|_|\__|____/ \___||___/\__|_|  \___/ \__, |\___|_|   
-                                                            |___/            
-```
+# Hi, I'm Terry 👋 (`b1scu1td3stroy3r`)
 
 **I'm a final-year Computing & IT student at The Open University (MBCS) who builds application security tools, mostly around insecure deserialisation and web recon.** Yes, they're all named after biscuits.
 
+🔨 **Currently building:** [crumble](https://github.com/b1scu1td3stroy3r/crumble), which now [runs in your browser](https://b1scu1td3stroy3r.github.io/crumble/). New here? Start with [how to tell if a serialised blob is dangerous](https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/serialised-blobs.html).
+
 <p align="center">
-  <a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/writeups.html"><img src="https://img.shields.io/badge/%F0%9F%93%9D%20WRITE--UPS-HACK_THE_BOX-00aa44?style=for-the-badge" alt="Hack The Box write-ups"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/"><img src="https://img.shields.io/badge/LINKEDIN-TERRY_WHITE-0077B5?style=for-the-badge" alt="LinkedIn"></a>&nbsp;&nbsp;<a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/arcade.html"><img src="https://img.shields.io/badge/%F0%9F%8E%AE%20ARCADE-PLAY-333333?style=for-the-badge" alt="Biscuit arcade"></a>
+  <a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/writeups.html"><img src="https://img.shields.io/badge/%F0%9F%93%9D%20WRITE--UPS-READ-00aa44?style=for-the-badge" alt="Write-ups"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/"><img src="https://img.shields.io/badge/LINKEDIN-TERRY_WHITE-0077B5?style=for-the-badge" alt="LinkedIn"></a>&nbsp;&nbsp;<a href="https://b1scu1td3stroy3r.github.io/b1scu1td3stroy3r/arcade.html"><img src="https://img.shields.io/badge/%F0%9F%8E%AE%20ARCADE-PLAY-333333?style=for-the-badge" alt="Biscuit arcade"></a>
 </p>
 
 ---
@@ -29,21 +24,9 @@ Takes a program's scope, enumerates hosts passively, then checks headers, TLS, C
 
 Identifies and decodes serialised data from Python, PHP, Java, .NET, Ruby and Node, then gives a severity verdict. It **never deserialises or executes the blob**, so it's safe to point at a hostile one. Standard library only.
 
-```text
-$ python -m crumble 'gASV...'
-crumble — deserialisation blob triage
-============================================================
-encoding : base64  (40 bytes)
-format   : pickle  (90% — pickle protocol 4 opcode (0x80))
-structure: 15 opcodes; invokes REDUCE; 1 global(s) referenced
-classes  : posix.system
-danger   :
-    ![ call opcode + dangerous global = arbitrary code on load
-    ![ references posix.system
+**[Try it in your browser](https://b1scu1td3stroy3r.github.io/crumble/)**
 
-VERDICT [CRITICAL] Python pickle that invokes a dangerous global — arbitrary code on unpickle.
-next     : If the server unpickles this input, it's RCE. Confirm the sink deserialises untrusted data.
-```
+[![crumble identifies a Python pickle that would run a shell command and rates it critical](https://raw.githubusercontent.com/b1scu1td3stroy3r/crumble/master/docs/crumble.gif)](https://b1scu1td3stroy3r.github.io/crumble/)
 
 ---
 

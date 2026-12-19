@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to tell if a serialised blob is dangerous</title>
+  <meta name="description" content="Recognise Java, Python, PHP, .NET, Ruby and Node serialised data from its first few characters, then work out how worried to be without running it.">
+  <style>
+    :root {
+      --htb-green: #9FEF00;
+      --htb-green-hover: #b4ff1a;
+      --htb-dark: #111927;
+      --htb-darker: #0B111A;
+      --htb-card: #141D2B;
+      --htb-border: #1E293B;
+      --htb-text: #94A3B8;
+      --htb-text-bright: #F8FAFC;
+      --htb-gray-muted: #64748B;
+      --code-bg: #070B11;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--htb-darker);
+      color: var(--htb-text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    /* Navigation Badge Buttons */
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(159, 239, 0, 0.1);
+      color: var(--htb-green);
+      border: 1px solid rgba(159, 239, 0, 0.3);
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease-in-out;
+    }
+    .badge-btn:hover {
+      background-color: var(--htb-green);
+      color: var(--htb-darker);
+      border-color: var(--htb-green);
+      box-shadow: 0 0 12px rgba(159, 239, 0, 0.4);
+    }
+    h1, h2, h3 {
+      color: var(--htb-text-bright);
+      border-bottom: 1px solid var(--htb-border);
+      padding-bottom: 8px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      border-bottom: 2px solid var(--htb-green);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      margin-top: 36px;
+      color: var(--htb-green);
+    }
+    h3 {
+      font-size: 1.15rem;
+      border-bottom: none;
+      margin-top: 24px;
+      color: var(--htb-text-bright);
+    }
+    .meta-box {
+      background: var(--htb-card);
+      border: 1px solid var(--htb-border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .meta-item strong {
+      display: block;
+      color: var(--htb-green);
+      font-size: 0.8em;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .meta-item span {
+      color: var(--htb-text-bright);
+      font-size: 0.95rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .skill-card {
+      background: var(--htb-card);
+      border: 1px solid var(--htb-border);
+      border-left: 3px solid var(--htb-green);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .skill-card strong {
+      display: block;
+      color: var(--htb-text-bright);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      background: var(--htb-card);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--htb-border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: #172033;
+      color: var(--htb-green);
+    }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      background: #1E293B;
+      color: var(--htb-green);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--htb-border);
+      border-radius: 6px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    pre code {
+      background: none;
+      color: #E2E8F0;
+      padding: 0;
+      font-size: 0.88em;
+    }
+    blockquote {
+      border-left: 4px solid var(--htb-green);
+      margin: 16px 0;
+      padding: 10px 16px;
+      background: var(--htb-card);
+      color: var(--htb-text-bright);
+      border-radius: 0 6px 6px 0;
+    }
+    ol, ul {
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    p code, li code, td code, .skill-card code {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 600px) {
+      body { padding: 24px 14px; }
+      h1 { font-size: 1.7rem; }
+      th, td { padding: 8px; font-size: 0.85rem; }
+    }
+    p, li { color: #b6c2d2; }
+    p a, li a { color: var(--htb-green); }
+    .footer-nav {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--htb-border);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <div class="nav-bar">
+      <a class="badge-btn" href="writeups.html">&#128221; Write-ups</a>
+      <a class="badge-btn" href="https://github.com/b1scu1td3stroy3r/crumble">&#127850; crumble</a>
+      <a class="badge-btn" href="https://github.com/b1scu1td3stroy3r">&#128025; GitHub Profile</a>
+    </div>
+
+    <h1>How to tell if a serialised blob is dangerous</h1>
+
+    <p>You're looking through a request and there's a long string of base64 in a cookie. It could be a harmless session ID. It could also be a serialised object, and if the server rebuilds that object from whatever you send it, you may be looking at remote code execution.</p>
+    <p>You can usually tell which in a minute or so, without running anything.</p>
+
+    <h2>1. Read the first few characters</h2>
+    <p>Most serialisation formats start with fixed bytes. Base64 turns the same bytes into the same characters, so the start of the string gives the format away:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Format</th><th>Starts with</th><th>In base64</th></tr></thead>
+      <tbody>
+        <tr><td>Java</td><td><code>AC ED 00 05</code></td><td><code>rO0AB</code></td></tr>
+        <tr><td>Python pickle (protocol 4)</td><td><code>80 04 95</code></td><td><code>gASV</code></td></tr>
+        <tr><td>ASP.NET ViewState</td><td><code>FF 01</code></td><td><code>/wE</code></td></tr>
+        <tr><td>.NET BinaryFormatter</td><td><code>00 01 00 00 00 FF FF FF FF</code></td><td><code>AAEAAAD/////</code></td></tr>
+        <tr><td>Ruby Marshal</td><td><code>04 08</code></td><td><code>BAh</code></td></tr>
+        <tr><td>PHP serialize()</td><td><code>O:4:"User":…</code> or <code>a:2:{…</code></td><td><code>Tzo</code> or <code>YTo</code></td></tr>
+        <tr><td>node-serialize</td><td><code>_$$ND_FUNC$$_</code> somewhere inside</td><td>varies</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Check for extra wrapping first. Cookies are often URL-encoded on top of base64, and the <code>=</code> padding at the end is often missing. My own tool used to crash on that second one.</p>
+
+    <h2>2. Look inside without loading it</h2>
+    <p>Never call the real deserialiser to see what a blob contains. With pickle, for example, loading <em>is</em> the exploit: the format is a small program, and <code>pickle.loads()</code> runs it.</p>
+    <p>Python includes a disassembler that lists those instructions without following them:</p>
+    <pre><code>import base64, pickletools
+pickletools.dis(base64.b64decode(blob))</code></pre>
+    <p>Here's what it prints for a small hostile pickle:</p>
+    <pre><code>    0: \x80 PROTO      4
+    2: \x95 FRAME      29
+   11: \x8c SHORT_BINUNICODE &#x27;posix&#x27;
+   18: \x94 MEMOIZE    (as 0)
+   19: \x8c SHORT_BINUNICODE &#x27;system&#x27;
+   27: \x94 MEMOIZE    (as 1)
+   28: \x93 STACK_GLOBAL
+   29: \x94 MEMOIZE    (as 2)
+   30: \x8c SHORT_BINUNICODE &#x27;id&#x27;
+   34: \x94 MEMOIZE    (as 3)
+   35: \x85 TUPLE1
+   36: \x94 MEMOIZE    (as 4)
+   37: R    REDUCE
+   38: \x94 MEMOIZE    (as 5)
+   39: .    STOP
+highest protocol among opcodes = 4</code></pre>
+    <p>Read it from the top. It pushes the strings <code>posix</code> and <code>system</code>, and <code>STACK_GLOBAL</code> turns them into the function <code>posix.system</code>, which is <code>os.system</code> on Linux. It then pushes <code>id</code>, and <code>REDUCE</code> calls the function with it. Loading this pickle runs a shell command.</p>
+
+    <h2>3. Ask what the format lets an attacker do</h2>
+    <ul>
+      <li><strong>Pickle:</strong> if an attacker controls the input, assume code execution. It doesn't matter that the blob you captured is harmless, because they'll send a different one.</li>
+      <li><strong>Java:</strong> the attacker can only use classes the application already has. Names like <code>InvokerTransformer</code> or <code>TemplatesImpl</code> belong to well-known gadget chains.</li>
+      <li><strong>PHP:</strong> look for <code>O:</code>, which creates an object. The attacker then needs a class whose magic methods, such as <code>__wakeup</code> or <code>__destruct</code>, do something useful. Plain arrays and strings are much less interesting.</li>
+      <li><strong>ViewState:</strong> it's normally signed. It becomes dangerous if signing is off or the server's <code>machineKey</code> has leaked.</li>
+      <li><strong>BinaryFormatter:</strong> unsafe with untrusted input. Microsoft <a href="https://devblogs.microsoft.com/dotnet/binaryformatter-removed-from-dotnet-9">removed its implementation from .NET 9</a>.</li>
+      <li><strong>node-serialize:</strong> its <code>unserialize()</code> evaluates functions stored in the data, so that marker is a serious warning sign.</li>
+    </ul>
+
+    <h2>4. Confirm the server actually loads it</h2>
+    <p>The blob is only half the story. A pickle sitting in a cookie is harmless if nothing ever unpickles it, or if a signature is checked first. On a system you're authorised to test, change one byte and compare the responses. A deserialisation error suggests your input reached the parser. A signature error means something checked it first.</p>
+
+    <h2>If it's your code</h2>
+    <p>Use a format that only carries data, such as JSON, and build your objects yourself. If you can't change the format yet, sign the blob and verify the signature <em>before</em> you deserialise it. That protects you only for as long as the key stays secret.</p>
+
+    <h2>Or let a biscuit do it</h2>
+    <p>I built <a href="https://github.com/b1scu1td3stroy3r/crumble">crumble</a> to automate the first three steps. <a href="https://b1scu1td3stroy3r.github.io/crumble/">Paste a blob into the browser version</a> and it tells you the format, what's inside and how worried to be. The blob stays in your browser, and crumble never deserialises it.</p>
+    <p>If it gets one wrong, <a href="https://github.com/b1scu1td3stroy3r/crumble/issues">please tell me</a>.</p>
+
+    <div class="footer-nav">
+      <a class="badge-btn" href="writeups.html">&#128221; Write-ups</a>
+      <a class="badge-btn" href="https://github.com/b1scu1td3stroy3r/crumble">&#127850; crumble</a>
+      <a class="badge-btn" href="https://github.com/b1scu1td3stroy3r">&#128025; GitHub Profile</a>
+    </div>
+  </div>
+</body>
+</html>
