@@ -28,7 +28,7 @@ Identifies and decodes serialised data from Python, PHP, Java, .NET, Ruby and No
 
 Takes a program's scope, enumerates hosts passively, then checks headers, TLS, CORS and signs of deserialisation. The output is a ranked shortlist with reasons, not a dump of every host. Watch mode reports only what changed since the last run.
 
-⚠️ It has a [known issue](https://github.com/b1scu1td3stroy3r/crumbtrail#readme) with redirects leaving your scope, so for now only run it on systems you own.
+Every redirect is checked against your scope before it's followed, so a target can't bounce it onto a host you're not allowed to touch.
 
 ---
 
