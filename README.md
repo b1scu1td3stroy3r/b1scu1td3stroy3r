@@ -79,6 +79,7 @@ I also build browser games, all biscuit-based. [Visit the arcade](https://b1scu1
 
 ## 📬 Connect & Verify
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/terry-white-mbcs-78781b394/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0001--0580--8717-A6CE39?style=flat&logo=orcid&logoColor=white)](https://orcid.org/0009-0001-0580-8717)
 [![Credly](https://img.shields.io/badge/Credly-Verified_Badges-FF6B00?style=flat&logo=credly&logoColor=white)](https://www.credly.com/users/terry_white)
 [![Hack The Box](https://img.shields.io/badge/b1scu1td3stroy3r-9FEF00?style=flat&logo=hackthebox&logoColor=black)](https://app.hackthebox.com/public/users/2571595)
 [![CTFtime](https://img.shields.io/badge/CTFtime-b1scu1td3stroy3r-E63946?style=flat&logo=flag&logoColor=white)](https://ctftime.org/user/237405)
