@@ -3,220 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Write-Ups // b1scu1td3stroy3r</title>
+  <title>Write-ups: b1scu1td3stroy3r</title>
+  <meta name="description" content="Hack The Box write-ups and application security guides by Terry White, step by step.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍪%3C/text%3E%3C/svg%3E">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
-    body {
-      background: #050807;
-      color: #00ff66;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 24px 16px;
-    }
-    .crt::after {
-      content: " ";
-      display: block;
-      position: fixed;
-      top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 100, 0.03), rgba(0, 255, 100, 0.01), rgba(0, 100, 255, 0.03));
-      z-index: 100;
-      background-size: 100% 3px, 6px 100%;
-      pointer-events: none;
-    }
-    .hub-container {
-      width: 100%;
-      max-width: 900px;
-      border: 1px solid #00ff66;
-      background: #021107;
-      padding: 24px;
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
-    }
-    header {
-      border-bottom: 1px solid #004422;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: 22px;
-      letter-spacing: 1.5px;
-      color: #00ff66;
-    }
-    .badge-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .badge-btn {
-      background: #001a0a;
-      border: 1px solid #00ff66;
-      color: #00ff66;
-      padding: 4px 10px;
-      text-decoration: none;
-      font-size: 11px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .badge-btn:hover, .badge-btn.active {
-      background: #00ff66;
-      color: #050807;
-      font-weight: bold;
-    }
-
-    /* Write-up Entry Cards */
-    .entry-card {
-      border: 1px solid #00aa44;
-      background: #000c05;
-      padding: 16px;
-      margin-top: 10px;
-      margin-bottom: 14px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .entry-card:hover {
-      border-color: #00ff66;
-      box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
-      transform: translateX(4px);
-    }
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 6px;
-    }
-    .entry-title {
-      font-size: 15px;
-      color: #00ffcc;
-      font-weight: bold;
-    }
-    .entry-date {
-      font-size: 11px;
-      color: #88ffb3;
-    }
-    .tag {
-      font-size: 9px;
-      padding: 2px 5px;
-      border: 1px solid #ff3366;
-      color: #ff3366;
-      border-radius: 2px;
-      margin-right: 6px;
-      text-transform: uppercase;
-    }
-    .entry-desc {
-      font-size: 12px;
-      color: #88ffb3;
-      line-height: 1.4;
-      margin-top: 6px;
-    }
-
-    .exit-bar {
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid #004422;
-      font-size: 11px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .exit-bar a { color: #00ff66; text-decoration: none; }
-    .exit-bar a:hover { text-decoration: underline; }
+    :root { --bg: #070b08; --line: #24372a; --text: #dbe8dd; --dim: #93a898; --green: #3dfc86; --biscuit: #e8ac5c; --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 56rem; margin: 0 auto; padding: 1.2rem 1.1rem 3rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.4rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+    nav a { display: inline-block; padding: .4rem 0; color: var(--dim); text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--green); }
+    nav .home { font-family: var(--mono); font-weight: 600; color: var(--text); }
+    nav .home::before { content: "$ "; color: var(--biscuit); }
+    nav div { display: flex; gap: 1.4rem; }
+    h1 { margin: 2.2rem 0 .5rem; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+    .lead { max-width: 40rem; margin: 0 0 2rem; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    footer { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 2.5rem; }
+    footer a { padding: .4rem 0; color: var(--green); }
+    h2 { margin: 2.6rem 0 .8rem; font-size: 1.3rem; line-height: 1.3; }
+    .list { border-top: 1px solid var(--line); }
+    .list a { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.4rem; align-items: baseline; padding: 1.2rem 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .list strong { font-size: 1.2rem; line-height: 1.35; color: var(--biscuit); }
+    .list small { font-size: .95rem; color: var(--dim); }
+    .list span { grid-column: 1 / -1; max-width: 44rem; }
+    .list code { grid-column: 1 / -1; margin-top: .4rem; font: .9rem/1.7 var(--mono); color: var(--dim); }
+    .list b { font-weight: 400; white-space: nowrap; }
+    .list i { font-style: normal; color: var(--biscuit); }
+    .list a:hover strong, .list a:focus-visible strong { color: var(--green); text-decoration: underline; }
+    @media (max-width: 34rem) { .list a { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body class="crt">
-  <div class="hub-container">
-    <header>
-      <h1>WRITE-UPS</h1>
-      <p style="font-size: 12px; color: #88ffb3; margin-top: 4px;">
-        Terence White [b1scu1td3stroy3r] // CTF Deconstructions &amp; Machine Walkthroughs
-      </p>
-
-      <div class="badge-bar">
-        <a class="badge-btn" href="https://github.com/b1scu1td3stroy3r" target="_blank">🐙 GitHub Profile</a>
-        <a class="badge-btn" href="https://app.hackthebox.com/public/users/2571595" target="_blank">🚩 Hack The Box</a>
-        <a class="badge-btn" href="https://ctftime.org/user/237405" target="_blank">⏱️ CTFtime</a>
-        <a class="badge-btn" href="https://www.credly.com/users/terry_white" target="_blank">📜 Credly</a>
-        <a class="badge-btn" href="https://www.codecademy.com/users/b1scu1td3stroy3r/achievements" target="_blank">💻 Codecademy</a>
-        <a class="badge-btn" href="arcade.html">🕹️ Arcade Hub</a>
+<body>
+  <main>
+    <nav aria-label="Site">
+      <a class="home" href="index.html">b1scu1td3stroy3r</a>
+      <div>
+        <a href="writeups.html" aria-current="page">Write-ups</a>
+        <a href="arcade.html">Arcade</a>
+        <a href="https://b1scu1td3stroy3r.github.io/crumble/">crumble</a>
       </div>
-    </header>
+    </nav>
 
-    <!-- Article Card: Serialised blobs -->
-    <div class="entry-card" onclick="window.location.href='serialised-blobs.html'">
-      <div class="entry-header">
-        <div>
-          <span class="tag">Guide</span>
-          <a class="entry-title" href="serialised-blobs.html" style="text-decoration: none;">How to tell if a serialised blob is dangerous</a>
-        </div>
-        <span class="entry-date">[Dec 26]</span>
-      </div>
-      <p class="entry-desc">
-        Recognise Java, Python, PHP, .NET, Ruby and Node serialised data from its first few characters, then work out how worried to be without running it.
-      </p>
-    </div>
+    <h1>Write-ups</h1>
+    <p class="lead">How I got into each machine, step by step, and what I learned on the way. If you’re new here, start with the guide.</p>
+    <h2>Guide</h2>
+    <ul class="list">
+      <li><a href="serialised-blobs.html">
+        <strong>How to tell if a serialised blob is dangerous</strong><small><time datetime="2026-12">December 2026</time></small>
+        <span>Recognise Java, Python, PHP, .NET, Ruby and Node data from its first few characters, then judge the risk without running it.</span>
+      </a></li>
+    </ul>
+    <h2>Hack The Box machines</h2>
+    <ul class="list">
+      <li><a href="management.html">
+        <strong>Management</strong><small>Linux, <time datetime="2026-12-22">22 December 2026</time></small>
+        <span>An SSO stack with a pre-auth hole (CVE-2026-33439), a password stored where it could be decrypted, and a backup tool that would run what I told it to.</span>
+        <code><b>OpenAM RCE</b> <i>&gt;</i> <b>GLPI password</b> <i>&gt;</i> <b>SSH</b> <i>&gt;</i> <b>rdiff-backup</b> <i>&gt;</i> <b>root</b></code>
+      </a></li>
+      <li><a href="orion.html">
+        <strong>Orion</strong><small>Linux, <time datetime="2026-11">November 2026</time></small>
+        <span>From auditing a CraftCMS version to pulling secrets out of its environment file, then working through the services only listening locally.</span>
+        <code><b>CraftCMS</b> <i>&gt;</i> <b>.env secrets</b> <i>&gt;</i> <b>database</b> <i>&gt;</i> <b>SSH</b> <i>&gt;</i> <b>root</b></code>
+      </a></li>
+      <li><a href="touch.html">
+        <strong>Touch</strong><small>Windows, <time datetime="2026-11">November 2026</time></small>
+        <span>An airport-style kiosk whose hardware API answered without a login. Changing its state led to a way out of kiosk mode through Edge.</span>
+        <code><b>API leak</b> <i>&gt;</i> <b>hardware state</b> <i>&gt;</i> <b>kiosk breakout</b> <i>&gt;</i> <b>MySQL privileges</b></code>
+      </a></li>
+      <li><a href="cap.html">
+        <strong>Cap</strong><small>Linux, <time datetime="2026-11">November 2026</time></small>
+        <span>An IDOR exposed someone else’s packet capture, with a cleartext password inside. A Linux capability on Python did the rest.</span>
+        <code><b>IDOR</b> <i>&gt;</i> <b>PCAP credentials</b> <i>&gt;</i> <b>SSH</b> <i>&gt;</i> <b>cap_setuid</b> <i>&gt;</i> <b>root</b></code>
+      </a></li>
+    </ul>
 
-    <!-- Write-up Card: Orion -->
-    <div class="entry-card" onclick="window.location.href='orion.html'">
-      <div class="entry-header">
-        <div>
-          <span class="tag">HTB</span>
-          <a class="entry-title" href="orion.html" style="text-decoration: none;">Hack The Box: Orion</a>
-        </div>
-        <span class="entry-date">[Nov 26]</span>
-      </div>
-      <p class="entry-desc">
-        My write-up detailing how I compromised the HTB Orion machine: CraftCMS version auditing, environment variable secret extraction, local socket and Telnet enumeration, and privilege escalation to root.
-      </p>
-    </div>
-
-    <!-- Write-up Card: Touch -->
-    <div class="entry-card" onclick="window.location.href='touch.html'">
-      <div class="entry-header">
-        <div>
-          <span class="tag">HTB</span>
-          <a class="entry-title" href="touch.html" style="text-decoration: none;">Hack The Box: Touch</a>
-        </div>
-        <span class="entry-date">[Nov 26]</span>
-      </div>
-      <p class="entry-desc">
-        My write-up detailing how I compromised the HTB Touch machine: unauthenticated hardware API enumeration, peripheral status manipulation, escaping Windows Kiosk mode via Edge dialogues, and auditing MySQL administrative privileges.
-      </p>
-    </div>
-
-    <!-- Write-up Card: Cap -->
-    <div class="entry-card" onclick="window.location.href='cap.html'">
-      <div class="entry-header">
-        <div>
-          <span class="tag">HTB</span>
-          <a class="entry-title" href="cap.html" style="text-decoration: none;">Hack The Box: Cap</a>
-        </div>
-        <span class="entry-date">[Nov 26]</span>
-      </div>
-      <p class="entry-desc">
-        My write-up detailing how I compromised the HTB Cap machine: unauthenticated web IDOR exploitation, extracting cleartext credentials from network PCAPs, and privilege escalation via Linux capabilities (cap_setuid).
-      </p>
-    </div>
-
-    <!-- Write-up Card: Management -->
-      <div class="entry-card" onclick="window.location.href='management.html'">
-        <div class="entry-header">
-          <div>
-            <span class="tag">HTB</span>
-            <a class="entry-title" href="management.html" style="text-decoration: none;">Hack The Box: Management</a>
-          </div>
-          <span class="entry-date">[22 Dec 2026]</span>
-        </div>
-        <p class="entry-desc">
-          My write-up detailing how I compromised the HTB Management machine: unauthenticated OpenAM pre-auth RCE (CVE-2026-33439) for a foothold, decrypting a reversibly-stored GLPI LDAP bind password to move laterally via password reuse, and privilege escalation by injecting sudo into rdiff-backup's caller-controlled --remote-schema.
-        </p>
-      </div>
-
-    <div class="exit-bar">
-      <a href="https://github.com/b1scu1td3stroy3r" target="_blank">&larr; Return to GitHub Profile</a>
-      <span>|</span>
-      <a href="arcade.html">&larr; Return to Arcade Hub</a>
-    </div>
-  </div>
+    <footer>
+      <a href="https://github.com/b1scu1td3stroy3r">GitHub</a>
+      <a href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/">LinkedIn</a>
+      <a href="https://app.hackthebox.com/public/users/2571595">Hack The Box</a>
+      <a href="https://ctftime.org/user/237405">CTFtime</a>
+      <a href="https://www.credly.com/users/terry_white">Credly</a>
+      <a href="https://www.codecademy.com/users/b1scu1td3stroy3r/achievements">Codecademy</a>
+    </footer>
+  </main>
 </body>
 </html>

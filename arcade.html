@@ -3,210 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operator Arcade Directory // b1scu1td3stroy3r</title>
+  <title>Biscuit arcade: b1scu1td3stroy3r</title>
+  <meta name="description" content="Six biscuit-based browser games by Terry White. Free, and nothing to install.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍪%3C/text%3E%3C/svg%3E">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
-    body {
-      background: #050807;
-      color: #00ff66;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 24px 16px;
-    }
-    .crt::after {
-      content: " ";
-      display: block;
-      position: fixed;
-      top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 100, 0.03), rgba(0, 255, 100, 0.01), rgba(0, 100, 255, 0.03));
-      z-index: 100;
-      background-size: 100% 3px, 6px 100%;
-      pointer-events: none;
-    }
-    .hub-container {
-      width: 100%;
-      max-width: 1080px;
-      border: 1px solid #00ff66;
-      background: #021107;
-      padding: 24px;
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
-    }
-    header {
-      border-bottom: 1px solid #004422;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-size: 20px;
-      letter-spacing: 1.5px;
-      color: #00ff66;
-    }
-    .badge-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .badge-btn {
-      background: #001a0a;
-      border: 1px solid #00ff66;
-      color: #00ff66;
-      padding: 4px 10px;
-      text-decoration: none;
-      font-size: 11px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .badge-btn:hover {
-      background: #00ff66;
-      color: #050807;
-      font-weight: bold;
-    }
-
-    /* 3-Column Arcade Grid */
-    .arcade-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      border: 1px solid #008833;
-      background: #000c05;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 200px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .card:hover {
-      border-color: #00ff66;
-      box-shadow: 0 0 14px rgba(0, 255, 102, 0.3);
-      transform: translateY(-2px);
-    }
-    .status-badge {
-      align-self: flex-start;
-      border: 1px solid #00ff66;
-      color: #00ff66;
-      font-size: 9px;
-      padding: 2px 6px;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
-    .card h2 {
-      font-size: 15px;
-      color: #00ffcc;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-    }
-    .card p {
-      font-size: 12px;
-      color: #88ffb3;
-      line-height: 1.5;
-      flex-grow: 1;
-      margin-bottom: 16px;
-    }
-    .launch-btn {
-      font-size: 11px;
-      color: #00ff66;
-      letter-spacing: 0.5px;
-    }
-    .card:hover .launch-btn {
-      color: #ffffff;
-      text-shadow: 0 0 6px #00ff66;
-    }
-
-    .exit-bar {
-      margin-top: 28px;
-      padding-top: 14px;
-      border-top: 1px solid #004422;
-      font-size: 11px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .exit-bar a { color: #00ff66; text-decoration: none; }
-    .exit-bar a:hover { text-decoration: underline; }
+    :root { --bg: #070b08; --line: #24372a; --text: #dbe8dd; --dim: #93a898; --green: #3dfc86; --biscuit: #e8ac5c; --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 56rem; margin: 0 auto; padding: 1.2rem 1.1rem 3rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.4rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+    nav a { display: inline-block; padding: .4rem 0; color: var(--dim); text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--green); }
+    nav .home { font-family: var(--mono); font-weight: 600; color: var(--text); }
+    nav .home::before { content: "$ "; color: var(--biscuit); }
+    nav div { display: flex; gap: 1.4rem; }
+    h1 { margin: 2.2rem 0 .5rem; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+    .lead { max-width: 40rem; margin: 0 0 2rem; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    footer { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 2.5rem; }
+    footer a { padding: .4rem 0; color: var(--green); }
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.2rem 1.6rem; }
+    .games a { display: block; color: inherit; text-decoration: none; }
+    .games img { display: block; width: 100%; height: auto; margin-bottom: .8rem; border: 1px solid var(--line); border-radius: 8px; }
+    .games strong { display: block; font-size: 1.2rem; color: var(--biscuit); }
+    .games span { color: var(--dim); }
+    .games a:hover img, .games a:focus-visible img { border-color: var(--green); }
+    .games a:hover strong, .games a:focus-visible strong { color: var(--green); text-decoration: underline; }
   </style>
 </head>
-<body class="crt">
-  <div class="hub-container">
-    <header>
-      <h1>OPERATOR ARCADE DIRECTORY</h1>
-      <p style="font-size: 12px; color: #88ffb3; margin-top: 4px;">
-        Terence White [b1scu1td3stroy3r] // Research Labs, Games &amp; Interactive Proofs of Concept
-      </p>
-
-      <div class="badge-bar">
-        <a class="badge-btn" href="https://github.com/b1scu1td3stroy3r" target="_blank">🐙 GitHub Profile</a>
-        <a class="badge-btn" href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/" target="_blank">🔗 LinkedIn</a>
-        <a class="badge-btn" href="https://www.credly.com/users/terry_white" target="_blank">📜 Credly</a>
-        <a class="badge-btn" href="https://app.hackthebox.com/public/users/2571595" target="_blank">🚩 Hack The Box</a>
-        <a class="badge-btn" href="https://ctftime.org/user/237405" target="_blank">⏱️ CTFtime</a>
-        <a class="badge-btn" href="https://www.codecademy.com/users/b1scu1td3stroy3r/achievements" target="_blank">💻 Codecademy (Java)</a>
-        <a class="badge-btn" href="writeups.html">📝 Research &amp; Write-ups</a>
+<body>
+  <main>
+    <nav aria-label="Site">
+      <a class="home" href="index.html">b1scu1td3stroy3r</a>
+      <div>
+        <a href="writeups.html">Write-ups</a>
+        <a href="arcade.html" aria-current="page">Arcade</a>
+        <a href="https://b1scu1td3stroy3r.github.io/crumble/">crumble</a>
       </div>
-    </header>
+    </nav>
 
-    <div class="arcade-grid">
-      <!-- Card 1: b1scu1td3stroy3r -->
-      <div class="card" onclick="window.location.href='b1scu1td3stroy3r.html'">
-        <span class="status-badge">ONLINE</span>
-        <h2><a href="b1scu1td3stroy3r.html" style="color: inherit; text-decoration: none;">b1scu1td3stroy3r</a></h2>
-        <p>Dual-paddle terminal firewall defence. Deflect malicious payloads to dismantle the target ASCII header before the host breaches.</p>
-        <span class="launch-btn">[ INITIALISE BREAKOUT ] &rarr;</span>
-      </div>
+    <h1>The biscuit arcade</h1>
+    <p class="lead">Six games I built for the browser, all biscuit-based. Nothing to install, so put the kettle on and pick one.</p>
+    <ul class="games">
+      <li><a href="b1scu1td3stroy3r.html">
+        <img src="shots/breakout.webp" width="640" height="480" alt="A cyan pixel wordmark made of bricks, with a red paddle above and a green paddle below">
+        <strong>b1scu1td3stroy3r</strong><span>Breakout with two paddles. Knock out the name brick by brick before the firewall falls.</span>
+      </a></li>
+      <li><a href="biscuit-town.html">
+        <img src="shots/town.webp" width="640" height="480" alt="A top-down town in four shades of green, with fences, houses and villagers">
+        <strong>B1SCU1T TOWN</strong><span>A Game Boy-style RPG. Find the five hidden biscuits, then take on b1scu1td3stroy3r in a turn-based duel.</span>
+      </a></li>
+      <li><a href="biscuit-fighter.html">
+        <img src="shots/fighter.webp" width="640" height="480" alt="Two pixel fighters trading punches in front of a dark red moon" loading="lazy">
+        <strong>B1SCU1T FIGHTER</strong><span>A one-on-one brawler with six fighters. Finish it with “DUNK HIM!”</span>
+      </a></li>
+      <li><a href="flying-biscuit.html">
+        <img src="shots/flying.webp" width="640" height="480" alt="A winged biscuit flying towards a gap between two blue pillars" loading="lazy">
+        <strong>Flying Biscuit</strong><span>Flap between the pillars without crumbling. Harder than it looks.</span>
+      </a></li>
+      <li><a href="exploding-biscuits.html">
+        <img src="shots/exploding.webp" width="640" height="480" alt="A nine by nine grid of numbers with red flags on it" loading="lazy">
+        <strong>Exploding Biscuits</strong><span>Minesweeper with a twist: nine volatile biscuits, one in every row and column.</span>
+      </a></li>
+      <li><a href="biscuit-pinball.html">
+        <img src="shots/pinball.webp" width="640" height="480" alt="A green neon pinball table with biscuit bumpers" loading="lazy">
+        <strong>Cadbury Cadet Pinball</strong><span>Nineties PC-style pinball with biscuit bumpers and two flippers.</span>
+      </a></li>
+    </ul>
 
-      <!-- Card 2: B1SCU1T TOWN -->
-      <div class="card" onclick="window.location.href='biscuit-town.html'">
-        <span class="status-badge">ONLINE</span>
-        <h2><a href="biscuit-town.html" style="color: inherit; text-decoration: none;">B1SCU1T TOWN</a></h2>
-        <p>Retro Game Boy 4-shade RPG. Explore Pallet Town, collect all 5 hidden biscuits, and challenge b1scu1td3stroy3r to a Pok&eacute;mon-style duel.</p>
-        <span class="launch-btn">[ INITIALISE TOWN ] &rarr;</span>
-      </div>
-
-      <!-- Card 3: B1SCU1T FIGHTER -->
-      <div class="card" onclick="window.location.href='biscuit-fighter.html'">
-        <span class="status-badge">ONLINE</span>
-        <h2><a href="biscuit-fighter.html" style="color: inherit; text-decoration: none;">B1SCU1T FIGHTER</a></h2>
-        <p>Street Fighter-style 2D duel. Pick from 6 human-like crumb brawlers, battle down from 30 to 0 HP, and execute the fatal &quot;DUNK HIM!&quot; finisher.</p>
-        <span class="launch-btn">[ INITIALISE FIGHTER ] &rarr;</span>
-      </div>
-
-      <!-- Card 4: FLYING BISCUIT -->
-      <div class="card" onclick="window.location.href='flying-biscuit.html'">
-        <span class="status-badge">ONLINE</span>
-        <h2><a href="flying-biscuit.html" style="color: inherit; text-decoration: none;">FLYING BISCUIT</a></h2>
-        <p>Flappy-style aerial arcade! Flap your biscuit wings, dodge descending teacups and steam pillars, and score points without crumbling.</p>
-        <span class="launch-btn">[ INITIALISE FLIGHT ] &rarr;</span>
-      </div>
-
-      <!-- Card 5: EXPLODING BISCUITS -->
-      <div class="card" onclick="window.location.href='exploding-biscuits.html'">
-        <span class="status-badge">ONLINE</span>
-        <h2><a href="exploding-biscuits.html" style="color: inherit; text-decoration: none;">EXPLODING BISCUITS</a></h2>
-        <p>A 9x9 tactical puzzle fusing Minesweeper and Solitaire logic. Clear the matrix and isolate all 9 volatile British biscuits with 1 per row and column before your lives run out.</p>
-        <span class="launch-btn">[ INITIALISE BISCUITS ] &rarr;</span>
-      </div>
-
-      <!-- Card 6: CADBURY CADET PINBALL -->
-      <div class="card" onclick="window.location.href='biscuit-pinball.html'">
-        <span class="status-badge">ONLINE</span>
-        <h2><a href="biscuit-pinball.html" style="color: inherit; text-decoration: none;">CADBURY CADET PINBALL</a></h2>
-        <p>Classic 90s PC-style pinball simulator! Plunge the steel crumb ball into biscuit bumpers, control dual flippers, and climb the scoreboard.</p>
-        <span class="launch-btn">[ INITIALISE PINBALL ] &rarr;</span>
-      </div>
-      
-    </div>
-
-    <div class="exit-bar">
-      <a href="https://github.com/b1scu1td3stroy3r" target="_blank">&larr; Return to GitHub Profile</a>
-      <span>|</span>
-      <a href="writeups.html">&larr; Return to Write-ups Hub</a>
-    </div>
-  </div>
+    <footer>
+      <a href="https://github.com/b1scu1td3stroy3r">GitHub</a>
+      <a href="https://www.linkedin.com/in/terry-white-mbcs-78781b394/">LinkedIn</a>
+      <a href="https://app.hackthebox.com/public/users/2571595">Hack The Box</a>
+      <a href="https://ctftime.org/user/237405">CTFtime</a>
+      <a href="https://www.credly.com/users/terry_white">Credly</a>
+      <a href="https://www.codecademy.com/users/b1scu1td3stroy3r/achievements">Codecademy</a>
+    </footer>
+  </main>
 </body>
 </html>
