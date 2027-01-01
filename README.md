@@ -20,7 +20,7 @@ Two Python tools that work as a pair. crumble tells you whether a blob is danger
 
 Identifies and decodes serialised data from Python, PHP, Java, .NET, Ruby and Node, then gives a severity verdict. It **never deserialises or executes the blob**, so it's safe to point at a hostile one. Standard library only.
 
-**[Try it in your browser](https://b1scu1td3stroy3r.github.io/crumble/)**
+**[Try it in your browser](https://b1scu1td3stroy3r.github.io/crumble/)** · **[Check pull requests with the GitHub Action](https://github.com/marketplace/actions/crumble-check)**
 
 [![crumble identifies a Python pickle that would run a shell command and rates it critical](https://raw.githubusercontent.com/b1scu1td3stroy3r/crumble/master/docs/crumble.gif)](https://b1scu1td3stroy3r.github.io/crumble/)
 
