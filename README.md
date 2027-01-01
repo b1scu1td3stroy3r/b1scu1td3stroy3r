@@ -32,9 +32,18 @@ Every redirect is checked against your scope before it's followed, so a target c
 
 ---
 
+## 🌍 Open-source contributions
+
+| Project | Contribution | Status |
+| :--- | :--- | :--- |
+| **[NVIDIA Container Toolkit](https://github.com/NVIDIA/nvidia-container-toolkit)** | [#2225](https://github.com/NVIDIA/nvidia-container-toolkit/pull/2225): require absolute paths for `ldconfig` in the config | Approved, awaiting merge |
+| **[Kubernetes](https://github.com/kubernetes/kubernetes)** | [#145585](https://github.com/kubernetes/kubernetes/pull/145585): correct the field names reported in validation errors | In review |
+
+---
+
 ## 🍪 Flagship app: [Biscuit CRM](https://github.com/b1scu1td3stroy3r/Biscuit-CRM)
 
-**[Live app](https://biscuit-crm-six.vercel.app)** · TypeScript, Next.js, React, Tailwind CSS, IndexedDB
+**[Live app](https://biscuitcrm.app)** · TypeScript, Next.js, React, Tailwind CSS, IndexedDB
 
 An open-source, local-first CRM with **no central database**. Company data stays in the browser and the client's own Google Workspace or Microsoft 365, so there's no vendor-held copy to breach.
 
