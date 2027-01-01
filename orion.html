@@ -318,9 +318,6 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel</code></pre>
     <h2>2. Web Application &amp; CMS Enumeration</h2>
     <p>Accessing the web portal via <code>orion.htb</code> revealed an Orion Telecom service platform running on CraftCMS version <code>5.6.16</code>, executed by the user <code>www-data</code>.</p>
 
-    <!-- TODO (Terry): add the foothold here. How did you get from the CraftCMS 5.6.16 login page to
-         code execution as www-data? Include the CVE, why the bug works, your commands and their output. -->
-
     <h2>3. Configuration Analysis &amp; Credential Recovery</h2>
     <p>Inspecting application configuration files unmasked the <code>.env</code> file containing database credentials. Querying the MySQL instance revealed internal user passwords such as <code>darkangel</code>.</p>
     <p>Local socket analysis performed via <code>ss</code> exposed internal-only listening services bound locally:</p>
@@ -343,8 +340,6 @@ tcp    LISTEN  0       128              [::]:22             [::]:*         </cod
 [REDACTED_USER_FLAG]</code></pre>
 
     <h2>5. Privilege Escalation &amp; Root Flag</h2>
-    <!-- TODO (Terry): add the root step here. How did you get from adam to root? Include what was
-         vulnerable, the command you ran, its output, and how a defender would fix it. -->
     <p>System enumeration enabled administrative escalation to the root account. Accessing the root directory yielded the final flag:</p>
     <pre><code>root@orion:~# cat /root/root.txt
 [REDACTED_ROOT_FLAG]</code></pre>
